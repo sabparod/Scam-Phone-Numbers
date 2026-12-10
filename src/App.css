@@ -4853,3 +4853,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 520px) {
+  input:not([type='file']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

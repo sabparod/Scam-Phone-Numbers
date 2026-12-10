@@ -37,6 +37,7 @@ input,
 select,
 textarea {
   font: inherit;
+  font-size: max(16px, 1em) !important;
 }
 
 #root {
