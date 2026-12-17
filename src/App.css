@@ -1,3 +1,4 @@
+
 .phone-frame {
   width: min(100%, 680px);
   height: 100vh;
@@ -657,7 +658,7 @@
   height: 1.55rem;
 }
 
-.check-icon svg {
+.check-icon .system-uicons--paper-plane {
   display: block;
   width: 1.95rem;
   height: 1.95rem;
@@ -1676,11 +1677,11 @@
   box-shadow: 0 0 0 8px #f2f5fb;
 }
 
-.success-mark span {
+.success-mark svg {
+  display: block;
+  width: 56px;
+  height: 56px;
   color: #1F3A8A;
-  font-size: 2.4rem;
-  font-weight: 500;
-  line-height: 1;
 }
 
 .success-modal h2 {
@@ -1870,54 +1871,6 @@
   backdrop-filter: none;
 }
 
-.check-app-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 72px;
-  padding: 12px 16px;
-  border: 1px solid rgba(30, 58, 138, 0.1);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.07);
-}
-
-.check-app-bar-mark {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  place-items: center;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #1e3a8a, #06b6d4);
-  color: #fff;
-}
-
-.check-app-bar-mark svg {
-  width: 25px;
-  height: 25px;
-}
-
-.check-app-bar-brand {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.check-app-bar-brand strong {
-  color: #142946;
-  font-size: 1rem;
-  line-height: 1.3;
-}
-
-.check-app-bar-brand small {
-  color: #64748b;
-  font-size: 0.72rem;
-  line-height: 1.3;
-}
-
 .last-updated {
   display: inline-flex;
   align-self: flex-end;
@@ -1969,6 +1922,10 @@
   border: 1px solid #d8e9fa;
   border-radius: 22px;
   background: #e8f4ff;
+  background-image: linear-gradient(rgba(232, 244, 255, 0.55), rgba(232, 244, 255, 0.55)), url('./assets/phone-warning-illustration.svg');
+  background-position: center, right 12px center;
+  background-repeat: no-repeat;
+  background-size: cover, 190px auto;
 }
 
 .search-panel-title {
@@ -2113,7 +2070,7 @@
   color: #176bd1;
 }
 
-.community-heading-icon svg {
+.community-heading-icon .system-uicons--paper-plane {
   width: 24px;
   height: 24px;
 }
@@ -2833,9 +2790,8 @@
   color: #176bd1;
 }
 
-.history-heading-icon svg {
-  width: 21px;
-  height: 21px;
+.history-heading-icon .icon-\[system-uicons--archive\] {
+  font-size: 21px;
 }
 
 .history-heading-copy {
@@ -3780,15 +3736,15 @@
 }
 
 .success-mark {
-  width: 52px;
-  height: 52px;
+  width: 64px;
+  height: 64px;
   margin: 0 auto 12px;
   border: 0;
   background: var(--risk-low-bg);
   box-shadow: none;
 }
 
-.success-mark span {
+.success-mark svg {
   color: var(--risk-low);
 }
 
@@ -3967,8 +3923,8 @@
 }
 
 .success-mark {
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   margin-bottom: 9px;
 }
 
@@ -4786,7 +4742,7 @@
     border-radius: 12px;
   }
 
-  .community-heading-icon svg {
+  .community-heading-icon .system-uicons--paper-plane {
     width: 21px;
     height: 21px;
   }
@@ -4984,6 +4940,35 @@
 .nav-icon svg {
   width: 22px;
   height: 22px;
+}
+
+.icon-\[system-uicons--archive\] {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-size: 22px;
+  --svg: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 21 21'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' d='M3.5 7.5h14v7.998a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2zm0-3.978h14a1 1 0 0 1 1 1V6.5a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1V4.522a1 1 0 0 1 1-1m5 6.978h4'%2F%3E%3C%2Fsvg%3E");
+  background-color: currentColor;
+  -webkit-mask-image: var(--svg);
+  mask-image: var(--svg);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.system-uicons--paper-plane {
+  display: inline-block;
+  width: 21px;
+  height: 21px;
+  --svg: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 21 21'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' d='m1.5 9l16-6.535L14.7 17zm16-6.5l-11 10m0 0v5l3-3'%2F%3E%3C%2Fsvg%3E");
+  background-color: currentColor;
+  -webkit-mask-image: var(--svg);
+  mask-image: var(--svg);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
 @media (max-width: 520px) {

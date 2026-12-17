@@ -262,11 +262,7 @@ const SearchIcon = () => (
   </svg>
 )
 
-const ReportIcon = () => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-  </svg>
-)
+const ReportIcon = () => <span className="system-uicons--paper-plane" aria-hidden="true" />
 
 const PhoneIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -278,12 +274,6 @@ const WarningIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
     <path strokeLinecap="round" strokeLinejoin="round" d="M10.3 4.3 2.8 17.2A1.8 1.8 0 0 0 4.4 20h15.2a1.8 1.8 0 0 0 1.6-2.8L13.7 4.3a2 2 0 0 0-3.4 0Z" />
     <path strokeLinecap="round" d="M12 9v4m0 3h.01" />
-  </svg>
-)
-
-const HistoryIcon = () => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6.429 9.75 2.25 12l4.179 2.25m0-4.5 5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0 4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0-5.571 3-5.571-3" />
   </svg>
 )
 
@@ -1064,7 +1054,7 @@ function App() {
       return (
         <div className="tab-screen history-screen">
           <div className="history-heading">
-            <span className="history-heading-icon"><HistoryIcon /></span>
+            <span className="history-heading-icon"><span className="icon-[system-uicons--archive]" aria-hidden="true" /></span>
             <div className="history-heading-copy">
               <h2>เบอร์ที่คุณเคยรายงานจากอุปกรณ์นี้</h2>
             </div>
@@ -1117,18 +1107,6 @@ function App() {
 
     return (
       <div className="tab-screen check-screen">
-        <header className="check-app-bar">
-          <span className="check-app-bar-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 3 4.5 6v5.2c0 4.4 3 8.4 7.5 9.8 4.5-1.4 7.5-5.4 7.5-9.8V6L12 3Z" />
-              <path d="m8.5 12 2.2 2.2 4.8-4.8" />
-            </svg>
-          </span>
-          <span className="check-app-bar-brand">
-            <strong>เช็กเบอร์โทร</strong>
-            <small>รู้ทันสายหลอกลวง</small>
-          </span>
-        </header>
         <div className="last-updated">
           <span className="last-updated-indicator" aria-hidden="true" />
           <span className="last-updated-copy">
@@ -1398,7 +1376,7 @@ function App() {
           <span>รายงาน</span>
         </button>
         <button type="button" aria-label="ประวัติ" aria-current={activeTab === 'history' ? 'page' : undefined} className={activeTab === 'history' ? 'nav-item active' : 'nav-item'} onClick={() => setActiveTab('history')}>
-          <span className="nav-icon"><HistoryIcon /></span>
+          <span className="nav-icon"><span className="icon-[system-uicons--archive]" aria-hidden="true" /></span>
           <span>ประวัติ</span>
         </button>
       </nav>
@@ -1549,7 +1527,29 @@ function App() {
             <button type="button" className="modal-close" aria-label="ปิด" onClick={() => setSuccessReport(null)}>×</button>
 
             <div className="success-mark" aria-hidden="true">
-              <span>✓</span>
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <defs>
+                  <mask id="success-check-mask">
+                    <path fill="#fff" fillOpacity="0" d="M12 11l-8 -5h16l-8 5Z">
+                      <animate fill="freeze" attributeName="fill-opacity" begin="0.9s" dur="0.4s" to="1" />
+                    </path>
+                    <g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+                      <path strokeDasharray="66" d="M4 5h16c0.55 0 1 0.45 1 1v12c0 0.55 -0.45 1 -1 1h-16c-0.55 0 -1 -0.45 -1 -1v-12c0 -0.55 0.45 -1 1 -1Z">
+                        <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="66;0" />
+                      </path>
+                      <path strokeDasharray="24" strokeDashoffset="24" d="M3 6.5l9 5.5l9 -5.5">
+                        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.3s" to="0" />
+                      </path>
+                    </g>
+                    <path d="M19 13c3.31 0 6 2.69 6 6c0 3.31 -2.69 6 -6 6c-3.31 0 -6 -2.69 -6 -6c0 -3.31 2.69 -6 6 -6Z" opacity="0">
+                      <set fill="freeze" attributeName="opacity" begin="1.4s" to="1" />
+                    </path>
+                  </mask>
+                </defs>
+                <path fill="currentColor" d="M0 0h24v24H0z" mask="url(#success-check-mask)" />
+                <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 19l1.75 1.75l3.75 -3.75" />
+              </svg>
             </div>
             <h2 id="success-title">ส่งรายงานแล้ว</h2>
             <p className="success-lead">ขอบคุณที่ช่วยกันสร้างสังคมปลอดภัยจากมิจฉาชีพ</p>
