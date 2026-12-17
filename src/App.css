@@ -4926,8 +4926,8 @@
   transform: translateX(-50%);
   border: 3px solid #fffaf0;
   border-radius: 50%;
-  background: #d66a3a;
-  box-shadow: 0 5px 12px rgba(151, 66, 34, 0.28);
+  background: #6254d8;
+  box-shadow: 0 5px 12px rgba(67, 50, 157, 0.28);
   content: '';
 }
 
