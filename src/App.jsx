@@ -1117,6 +1117,18 @@ function App() {
 
     return (
       <div className="tab-screen check-screen">
+        <header className="check-app-bar">
+          <span className="check-app-bar-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3 4.5 6v5.2c0 4.4 3 8.4 7.5 9.8 4.5-1.4 7.5-5.4 7.5-9.8V6L12 3Z" />
+              <path d="m8.5 12 2.2 2.2 4.8-4.8" />
+            </svg>
+          </span>
+          <span className="check-app-bar-brand">
+            <strong>เช็กเบอร์โทร</strong>
+            <small>รู้ทันสายหลอกลวง</small>
+          </span>
+        </header>
         <div className="last-updated">
           <span className="last-updated-indicator" aria-hidden="true" />
           <span className="last-updated-copy">
@@ -1375,7 +1387,8 @@ function App() {
     <div className="phone-frame">
       {renderTabContent()}
 
-      <nav className="bottom-nav" aria-label="เมนูหลัก">
+      <nav className="bottom-nav" aria-label="เมนูหลัก" data-active={activeTab}>
+        <span className="nav-selection" aria-hidden="true" />
         <button type="button" aria-label="ตรวจสอบ" aria-current={activeTab === 'check' ? 'page' : undefined} className={activeTab === 'check' ? 'nav-item active' : 'nav-item'} onClick={() => setActiveTab('check')}>
           <span className="nav-icon"><SearchIcon /></span>
           <span>ตรวจสอบ</span>
